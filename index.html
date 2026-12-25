@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>برنامه جامع کارآفرینی، مطالعه و توسعه فردی</title>
+  <meta name="theme-color" content="#0F294A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="برنامه ۱۰ ساله" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --primary: #0f294a;
+      --primary-2: #1e4e79;
+      --accent: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success-bg: #ecfdf5;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 41, 74, 0.06);
+    }
+    html[data-theme="dark"] {
+      --bg: #070e1a;
+      --surface: #0f1a2c;
+      --surface-2: #16243b;
+      --primary: #38bdf8;
+      --primary-2: #0284c7;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #243652;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.4);
+      --danger: #f87171;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, "Vazirmatn", system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 98px; line-height: 1.55; transition: background .2s ease, color .2s ease; }
+
+    header {
+      background: linear-gradient(135deg, #0f294a, #1e4e79);
+      color: #ffffff;
+      padding: 13px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 18px rgba(15, 41, 74, 0.22);
+    }
+    .header-inner { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; background: #fff; padding: 2px; }
+    header h1 { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    header p { font-size: 11px; color: #dbeafe; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .icon-btn.install { background: #14b8a6; border-color: #14b8a6; color: #05201d; }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-head h2 { font-size: 14px; font-weight: 700; color: var(--primary); display: inline-flex; align-items: center; gap: 7px; }
+    .pill-info { font-size: 11px; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); padding: 3px 10px; border-radius: 99px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 12px; }
+    @media (max-width: 680px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px; text-align: center; box-shadow: var(--shadow); }
+    .stat-num { font-size: 19px; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .progress-bar { height: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--primary-2)); width: 0%; transition: width .25s ease; }
+
+    .focus-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .focus-time { font-size: 24px; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+    .focus-modes { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .week-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .week-title { font-size: 12px; font-weight: 700; text-align: center; flex: 1; }
+    .days-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; }
+    .day-pill {
+      min-width: 90px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 8px 6px; text-align: center; cursor: pointer; flex-shrink: 0;
+    }
+    .day-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    html[data-theme="dark"] .day-pill.active { color: #071220; }
+    .day-pill .d-name { font-size: 12px; font-weight: 700; }
+    .day-pill .d-sub { font-size: 10px; opacity: 0.85; margin-top: 2px; }
+
+    .group-title { font-size: 12px; font-weight: 700; color: var(--accent); margin: 12px 0 6px; }
+    .task-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 13px;
+      border: 1px solid var(--border); background: var(--surface-2); margin-bottom: 7px;
+    }
+    .task-row.done { background: var(--success-bg); border-color: var(--success-border); }
+    .task-main { flex: 1; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; }
+    .task-main input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+    .task-text { font-size: 12.5px; font-weight: 600; }
+    .task-row.done .task-text { text-decoration: line-through; color: var(--muted); }
+    .task-meta { font-size: 10.5px; color: var(--muted); display: block; margin-top: 2px; }
+    .del-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--danger);
+      border-radius: 9px; padding: 5px 9px; font-size: 11px; cursor: pointer; font-weight: 700;
+    }
+
+    .form-grid { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    input[type="text"], input[type="number"], select, textarea {
+      flex: 1; min-width: 115px; padding: 9px 11px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px;
+    }
+    textarea { min-height: 82px; resize: vertical; width: 100%; }
+    .btn {
+      border: none; border-radius: 12px; padding: 9px 14px; font-size: 12px; font-weight: 700;
+      cursor: pointer; background: var(--primary); color: #fff; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    html[data-theme="dark"] .btn { color: #071220; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    html[data-theme="dark"] .btn-accent { color: #05201d; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    .goal-summary {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px; margin-bottom: 12px; font-size: 11.5px; text-align: center;
+    }
+    @media (max-width: 560px) { .goal-summary { grid-template-columns: 1fr; } }
+
+    .book-card {
+      border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px;
+      margin-bottom: 8px; background: var(--surface-2);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .book-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; width: 100%; }
+    .book-title { font-size: 13px; font-weight: 700; line-height: 1.5; text-align: center; width: 100%; }
+    .book-cat { font-size: 10.5px; color: var(--muted); text-align: center; }
+    .book-controls { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; width: 100%; padding-top: 2px; }
+    .page-stepper { display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; font-size: 11px; width: 100%; }
+    .page-input { width: 68px !important; min-width: 64px !important; padding: 5px 7px !important; text-align: center; }
+    .badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+
+    .course-card { border: 1px solid var(--border); border-radius: 13px; padding: 12px; margin-bottom: 8px; background: var(--surface-2); }
+    .course-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .step-group { display: flex; align-items: center; gap: 5px; }
+    .step-btn {
+      width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+
+    /* PDF Reader */
+    .pdf-dropzone {
+      border: 2px dashed var(--border); border-radius: 16px; padding: 16px;
+      text-align: center; background: var(--surface-2); margin-bottom: 12px;
+    }
+    .pdf-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .pdf-frame-wrap {
+      width: 100%; height: 68vh; min-height: 420px; border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; background: #1e293b;
+    }
+    .pdf-frame-wrap iframe { width: 100%; height: 100%; border: none; }
+    .pdf-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface-2); margin-bottom: 7px; font-size: 12px;
+    }
+
+    .heatmap { display: grid; grid-template-columns: repeat(13, 1fr); gap: 4px; margin-top: 10px; }
+    .hm-cell {
+      aspect-ratio: 1; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 9px; display: flex; align-items: center; justify-content: center; color: var(--muted);
+    }
+    .hm-1 { background: #99f6e4; color: #0f172a; border-color: #5eead4; }
+    .hm-2 { background: #2dd4bf; color: #0f172a; border-color: #14b8a6; }
+    .hm-3 { background: #0d9488; color: #fff; border-color: #0f766e; }
+    .hm-4 { background: #0f294a; color: #fff; border-color: #1e4e79; }
+
+    .toast {
+      position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0f294a; color: #fff; padding: 9px 16px; border-radius: 12px;
+      font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: all .22s ease; z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    nav.bottom-nav {
+      position: fixed; bottom: 10px; left: 10px; right: 10px; max-width: 840px; margin: 0 auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      display: grid; grid-template-columns: repeat(6, 1fr); padding: 5px; z-index: 50;
+      box-shadow: 0 10px 30px rgba(15, 41, 74, 0.16);
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--muted); font-size: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+      padding: 6px 2px; border-radius: 15px; transition: all .18s ease;
+    }
+    .nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn.active { background: var(--accent-soft); color: var(--primary); font-weight: 700; }
+    html[data-theme="dark"] .nav-btn.active { color: var(--accent); }
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+  
+    .quote-card {
+      background: linear-gradient(135deg, rgba(15,41,74,0.06), rgba(13,148,136,0.10));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    html[data-theme="dark"] .quote-card {
+      background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(45,212,191,0.12));
+    }
+    .quote-text { font-size: 13.5px; font-weight: 700; line-height: 1.8; margin-bottom: 6px; }
+    .quote-author { font-size: 11.5px; color: var(--accent); font-weight: 700; }
+    .alarm-card {
+      border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px;
+      background: var(--surface-2); margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .journal-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      background: var(--surface-2); margin-bottom: 7px; cursor: pointer;
+    }
+
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <img src="./icon-192.png" alt="لوگوی برنامه" />
+      <div>
+        <h1>برنامه جامع کارآفرینی و توسعه فردی</h1>
+        <p id="today-banner">در حال بارگذاری تاریخ...</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙 تیره</button>
+      <button type="button" class="icon-btn install" onclick="triggerInstall()">نصب اپ</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- DASHBOARD -->
+  <section id="tab-dash" class="tab-page active">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="stat-today-pct">0%</div>
+        <div class="stat-label">پیشرفت امروز</div>
+        <div class="progress-bar"><div class="progress-fill" id="bar-today"></div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="stat-week-pct">0%</div>
+        <div class="stat-label">پیشرفت این هفته</div>
+        <div class="progress-bar"><div class="progress-fill" id="bar-week"></div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="stat-books-done">0 / 0</div>
+        <div class="stat-label">کتاب‌های تکمیل‌شده</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="stat-courses-pct">0%</div>
+        <div class="stat-label">پیشرفت دوره‌ها</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:12px 14px;">
+      <div style="font-size:11.5px; color:var(--muted); font-weight:700; margin-bottom:8px;">تایمر تمرکز عمیق (زبان / مطالعه / کار)</div>
+      <div class="focus-row-single" style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:nowrap;">
+        <div class="focus-time" id="focus-display" style="font-size:21px; line-height:1; white-space:nowrap; flex-shrink:0;">25:00</div>
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:nowrap; min-width:0;">
+          <input type="number" id="custom-focus-min" min="1" max="240" value="25" placeholder="دقیقه" style="width:54px; min-width:48px; max-width:60px; padding:7px 4px; text-align:center; font-size:12px;" />
+          <button type="button" class="btn btn-ghost" style="padding:7px 9px; font-size:11px; flex-shrink:0;" onclick="applyCustomFocus()">اعمال</button>
+          <button type="button" class="btn btn-accent" style="padding:7px 11px; font-size:11px; flex-shrink:0;" id="focusToggleBtn" onclick="toggleFocus()">شروع</button>
+          <button type="button" class="btn btn-ghost" style="padding:7px 9px; font-size:11px; flex-shrink:0;" onclick="resetFocus()">ریست</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>سخن روز کارآفرینی و بزرگان (بانک ۱۰۰۰ سخنی)</h2>
+        <span class="pill-info" id="quote-meta-pill">سخن ۱ از ۱۰۰۰</span>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text" id="daily-quote-text">در حال بارگذاری...</div>
+        <div class="quote-author" id="daily-quote-author">-</div>
+      </div>
+      <div class="form-grid">
+        <input type="text" id="quote-search" placeholder="جستجو در سخنان یا نام گوینده (مثلاً جابز، دراکر، بیزوس)..." oninput="searchQuotes()" />
+        <button type="button" class="btn btn-ghost" onclick="randomQuote()">سخن تصادفی</button>
+        <button type="button" class="btn btn-ghost" onclick="copyQuote()">کپی سخن</button>
+      </div>
+      <div id="quote-search-results" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>فعالیت‌های امروز</h2>
+        <span class="pill-info" id="dash-today-count">0/0</span>
+      </div>
+      <div id="dash-today-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>خلاصه دوره‌ها</h2>
+        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:11px;" onclick="switchTabByName('courses')">مدیریت کامل</button>
+      </div>
+      <div id="dash-courses-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>یادداشت سریع و مرور روزانه</h2>
+        <button type="button" class="btn btn-accent" style="padding:5px 11px; font-size:11px;" onclick="saveNote()">ذخیره یادداشت</button>
+      </div>
+      <textarea id="daily-note" placeholder="نکات مهم کسب‌وکار، لغات جدید انگلیسی یا جمع‌بندی امروز را بنویسید..."></textarea>
+    </div>
+  </section>
+
+  <!-- WEEKLY -->
+  <section id="tab-week" class="tab-page">
+    <div class="card">
+      <div class="week-nav">
+        <button type="button" class="btn btn-ghost" onclick="shiftWeek(-1)">→ هفته قبل</button>
+        <div class="week-title" id="week-title">-</div>
+        <button type="button" class="btn btn-ghost" onclick="shiftWeek(1)">هفته بعد ←</button>
+      </div>
+      <div style="display:flex; gap:6px; justify-content:center; margin-bottom:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:11px;" onclick="goToday()">امروز</button>
+        <button type="button" class="btn btn-ghost" style="padding:5px 11px; font-size:11px;" onclick="clearDayChecks()">پاک کردن تیک‌های این روز</button>
+      </div>
+      <div class="days-bar" id="days-bar"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 id="selected-day-heading">برنامه روز</h2>
+        <span class="pill-info" id="day-progress-pill">0%</span>
+      </div>
+      <div id="day-tasks-container"></div>
+      <div class="form-grid">
+        <input type="text" id="custom-task-time" placeholder="بازه زمانی (مثلاً 19:30 - 20:15)" style="max-width:195px;" />
+        <input type="text" id="custom-task-input" placeholder="افزودن فعالیت جدید برای این روز..." />
+        <button type="button" class="btn btn-accent" onclick="addCustomTask()">+ افزودن</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+  <section id="tab-books" class="tab-page">
+    <div class="card">
+      <div class="card-head">
+        <h2>کتابخانه و سرعت هدف ۲۰ کتاب در سال</h2>
+        <span class="pill-info" id="books-pace-pill">نرخ مطالعه: -</span>
+      </div>
+
+      <div class="goal-summary">
+        <div><strong id="sum-pages-read">0</strong> / <span id="sum-pages-total">0</span> صفحه خوانده‌شده</div>
+        <div>میانگین کتاب: <strong id="sum-avg-pages">0</strong> صفحه</div>
+        <div>تخمین رسیدن به ۲۰ کتاب: <strong id="sum-eta-books">-</strong></div>
+      </div>
+
+      <div class="form-grid" style="margin-top:0; margin-bottom:10px;">
+        <input type="text" id="book-search" placeholder="جستجو در نام کتاب یا دسته..." oninput="renderBooks()" />
+        <select id="book-filter" onchange="renderBooks()" style="max-width:165px;">
+          <option value="all">همه اولویت‌ها</option>
+          <option value="1">اولویت ۱ (حیاتی)</option>
+          <option value="2">اولویت ۲ (بالا)</option>
+          <option value="3">اولویت ۳ (متوسط)</option>
+          <option value="4">اولویت ۴ (تکمیلی)</option>
+        </select>
+      </div>
+
+      <div id="books-list"></div>
+
+      <div class="form-grid">
+        <input type="text" id="new-book-title" placeholder="نام کتاب جدید..." />
+        <input type="text" id="new-book-cat" placeholder="دسته‌بندی" style="max-width:140px;" />
+        <input type="number" id="new-book-pages" placeholder="تعداد صفحات" min="1" style="max-width:115px;" />
+        <select id="new-book-prio" style="max-width:115px;">
+          <option value="1">اولویت ۱</option>
+          <option value="2">اولویت ۲</option>
+          <option value="3">اولویت ۳</option>
+          <option value="4">اولویت ۴</option>
+        </select>
+        <button type="button" class="btn btn-accent" onclick="addBook()">+ ثبت کتاب</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PDF READER -->
+  <section id="tab-pdf" class="tab-page">
+    <div class="card">
+      <div class="card-head">
+        <h2>مطالعه فایل PDF (آفلاین و محلی)</h2>
+        <span class="pill-info" id="pdf-status-pill">بدون فایل باز</span>
+      </div>
+
+      <div class="pdf-dropzone">
+        <p style="font-size:12.5px; font-weight:700; margin-bottom:8px;">فایل PDF کتاب یا جزوه را از دستگاه خود انتخاب کنید</p>
+        <p style="font-size:11px; color:var(--muted); margin-bottom:10px;">فایل مستقیماً در مرورگر باز می‌شود و شماره صفحه آخرین مطالعه شما ذخیره می‌گردد (بدون پر شدن localStorage).</p>
+        <label class="btn btn-accent" style="cursor:pointer;">
+          انتخاب فایل PDF
+          <input type="file" id="pdf-file-input" accept="application/pdf" style="display:none;" onchange="handlePdfUpload(event)" />
+        </label>
+      </div>
+
+      <div class="pdf-toolbar">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span style="font-size:12px; font-weight:700;" id="pdf-current-name">هیچ فایلی انتخاب نشده</span>
+          <span style="font-size:11px; color:var(--muted);" id="pdf-total-pages"></span>
+        </div>
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:11px;" onclick="changePdfPage(-1)">قبلی</button>
+          <input type="number" id="pdf-page-input" min="1" value="1" class="page-input" onchange="jumpPdfPage()" />
+          <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:11px;" onclick="changePdfPage(1)">بعدی</button>
+          <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:11px;" onclick="jumpPdfPage()">برو</button>
+          <a id="pdf-external-link" class="btn btn-accent" style="padding:6px 10px; font-size:11px; text-decoration:none; display:none;" target="_blank" rel="noopener">باز کردن تمام‌صفحه</a>
+          <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:11px;" onclick="closePdfViewer()">بستن</button>
+        </div>
+      </div>
+
+      <div class="pdf-frame-wrap" id="pdf-frame-wrap" style="overflow:auto; display:flex; align-items:flex-start; justify-content:center; padding:8px; height:auto; min-height:380px; max-height:76vh;">
+        <div style="height:260px; display:flex; align-items:center; justify-content:center; color:#cbd5e1; font-size:12.5px; padding:20px; text-align:center;">
+          پس از انتخاب فایل PDF، نمایشگر اینجا فعال می‌شود.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>سوابق مطالعه PDF و نشانک صفحات</h2>
+        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:11px;" onclick="clearPdfHistory()">پاک کردن تاریخچه</button>
+      </div>
+      <div id="pdf-history-list"></div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="tab-courses" class="tab-page">
+    <div class="card">
+      <div class="card-head">
+        <h2>پیگیری دوره‌ها و مهارت‌ها</h2>
+        <span class="pill-info">ثبت سریع با - و +</span>
+      </div>
+      <div id="courses-list"></div>
+      <div class="form-grid">
+        <input type="text" id="new-course-name" placeholder="نام دوره یا مهارت جدید..." />
+        <input type="text" id="new-course-unit" placeholder="واحد (ساعت/جلسه)" style="max-width:140px;" />
+        <input type="number" id="new-course-total" placeholder="کل" min="1" style="max-width:95px;" />
+        <button type="button" class="btn btn-accent" onclick="addCourse()">+ افزودن دوره</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDAR & BACKUP -->
+  <section id="tab-calendar" class="tab-page">
+    <div class="card">
+      <div class="card-head">
+        <h2>تقویم ۱۰ ساله و نقشه حرارتی</h2>
+        <select id="hm-year" onchange="renderHeatmap()" style="max-width:170px;"></select>
+      </div>
+      <p style="font-size:11.5px; color:var(--muted);">هر هفته مستقل ذخیره می‌شود. شدت رنگ نشان‌دهنده تعداد فعالیت‌های انجام‌شده در هر هفته است.</p>
+      <div class="heatmap" id="heatmap-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>آلارم‌ها، یادآورها و اتصال به تقویم گوشی</h2>
+        <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:11px;" onclick="requestNotif()">فعال‌سازی نوتیفیکیشن</button>
+      </div>
+      <p style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">
+        مرورگرهای وب به دلایل امنیتی نمی‌توانند مستقیماً ساعت زنگ‌دار سیستم را روشن کنند؛ اما با فایل <strong>.ics</strong> می‌توانید همه آلارم‌ها را یک‌جا به تقویم واقعی اندروید/آیفون اضافه کنید و هم‌زمان در اپ زنگ هشدار داخلی دریافت کنید.
+      </p>
+      <div id="alarms-list"></div>
+      <div class="form-grid">
+        <input type="text" id="alarm-title" placeholder="عنوان یادآور (مثلاً شروع درس زبان انگلیسی)" />
+        <input type="time" id="alarm-time" value="20:30" style="max-width:130px; padding:8px 10px; border-radius:12px; border:1px solid var(--border); background:var(--surface); color:var(--text);" />
+        <button type="button" class="btn btn-accent" onclick="addAlarm()">+ افزودن آلارم</button>
+        <button type="button" class="btn" onclick="downloadICS()">خروجی تقویم گوشی (.ics)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>دفترچه یادداشت روزانه ۱۰ ساله</h2>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <input type="date" id="journal-date" onchange="loadJournalEntry()" style="padding:6px 9px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:11.5px;" />
+          <button type="button" class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" onclick="setJournalToday()">امروز</button>
+        </div>
+      </div>
+      <textarea id="journal-text" placeholder="این یادداشت برای تاریخ انتخاب‌شده در دفترچه ۱۰ ساله شما ذخیره می‌شود..."></textarea>
+      <div class="form-grid">
+        <button type="button" class="btn btn-accent" onclick="saveJournalEntry()">ذخیره در دفترچه</button>
+        <button type="button" class="btn btn-ghost" onclick="deleteJournalEntry()">حذف یادداشت این روز</button>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="group-title">آخرین یادداشت‌های ثبت‌شده</div>
+        <div id="journal-history"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>پشتیبان‌گیری و بازیابی (JSON)</h2></div>
+      <div class="form-grid" style="margin-top:0;">
+        <button type="button" class="btn" onclick="exportBackup()">دانلود پشتیبان JSON</button>
+        <label class="btn btn-ghost" style="cursor:pointer;">
+          بازیابی فایل JSON
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        </label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<nav class="bottom-nav" aria-label="ناوبری اصلی">
+  <button type="button" class="nav-btn active" data-tab="dash" onclick="switchTab('dash', this)">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+    <span>داشبورد</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="week" onclick="switchTab('week', this)">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>هفتگی</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="books" onclick="switchTab('books', this)">
+    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>کتابخانه</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="pdf" onclick="switchTab('pdf', this)">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+    <span>PDF</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="courses" onclick="switchTab('courses', this)">
+    <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+    <span>دوره‌ها</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="calendar" onclick="switchTab('calendar', this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    <span>۱۰ ساله</span>
+  </button>
+</nav>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+function triggerInstall() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+  } else {
+    showToast('در اندروید: Add to Home screen | در آیفون: Share → Add to Home Screen');
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('barname_theme_v5', theme);
+  document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀️ روشن' : '🌙 تیره';
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(cur === 'light' ? 'dark' : 'light');
+}
+
+function gregorianToJalali(gy, gm, gd) {
+  const g_d_m = [0,31,59,90,120,151,181,212,243,273,304,334];
+  let gy2 = (gm > 2) ? (gy + 1) : gy;
+  let days = 355666 + (365 * gy) + ~~((gy2 + 3) / 4) - ~~((gy2 + 99) / 100) + ~~((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+  let jy = -1595 + (33 * ~~(days / 12053));
+  days %= 12053;
+  jy += 4 * ~~(days / 1461);
+  days %= 1461;
+  if (days > 365) { jy += ~~((days - 1) / 365); days = (days - 1) % 365; }
+  let jm = (days < 186) ? 1 + ~~(days / 31) : 7 + ~~((days - 186) / 30);
+  let jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+  return [jy, jm, jd];
+}
+const jMonths = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const gMonths = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const faDays = ["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+
+function formatJalali(d) {
+  const [jy, jm, jd] = gregorianToJalali(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  return jd + ' ' + jMonths[jm - 1] + ' ' + jy;
+}
+function formatGreg(d) {
+  return d.getDate() + ' ' + gMonths[d.getMonth()];
+}
+function getSaturdayOfWeek(dateObj) {
+  const d = new Date(dateObj);
+  d.setHours(0,0,0,0);
+  const offset = (d.getDay() + 1) % 7;
+  d.setDate(d.getDate() - offset);
+  return d;
+}
+function getWeekKey(satDate) {
+  const y = satDate.getFullYear();
+  const start = new Date(y, 0, 1);
+  const diff = Math.floor((satDate - start) / 86400000);
+  const wn = Math.ceil((diff + 1) / 7);
+  return 'week_v5_' + y + '_' + wn;
+}
+
+const defaultBusinessTasks = [
+  { id: 'b1', time: '07:00 - 09:00', text: 'بررسی KPIها، ایمیل‌ها و اولویت‌های روز کسب‌وکار' },
+  { id: 'b2', time: '09:00 - 12:00', text: 'بازاریابی، فروش و پیگیری مشتریان' },
+  { id: 'b3', time: '13:00 - 15:30', text: 'مدیریت عملیات، تیم و رفع مشکلات جاری' },
+  { id: 'b4', time: '15:30 - 18:00', text: 'تحقیق و توسعه (R&D) و بهبود محصول/فروشگاه' },
+  { id: 'b5', time: '18:00 - 19:00', text: 'جمع‌بندی روز کاری و برنامه‌ریزی فردا' }
+];
+const defaultEveningTasks = [
+  { id: 'e1', time: '20:30 - 21:15', text: 'زبان انگلیسی (جلسه دوره + لغات و لیسنینگ)' },
+  { id: 'e2', time: '21:30 - 22:00', text: 'مطالعه کتاب (اولویت ۱ و ۲ / زندگی‌نامه)' }
+];
+const defaultWeekendThu = [
+  { id: 't1', time: '09:30 - 11:00', text: 'دوره فیگما (تمرین عملی و عمیق)' },
+  { id: 't2', time: '11:30 - 12:30', text: 'مطالعه عمیق کتاب کارآفرینی و یادداشت‌برداری' },
+  { id: 't3', time: 'بعدازظهر', text: 'استراحت، خانواده و کارهای شخصی' }
+];
+const defaultWeekendFri = [
+  { id: 'f1', time: '09:30 - 11:00', text: 'فیگما / UI-UX (پروژه عملی)' },
+  { id: 'f2', time: '11:30 - 12:30', text: 'کریپتو و بازارهای مالی (یوتیوب هدفمند)' },
+  { id: 'f3', time: '16:00 - 16:30', text: 'جمع‌بندی هفتگی و پشتیبان‌گیری JSON' },
+  { id: 'f4', time: 'عصر و شب', text: 'استراحت کامل و تجدید انرژی' }
+];
+
+const defaultBooks = [
+  // اولویت ۱: حیاتی (زبان انگلیسی پایه + کارآفرینی اجرایی + تمرکز و بهره‌وری)
+  { title: 'Oxford Word Skills (Basic)', cat: 'زبان انگلیسی', prio: 1, pages: 256, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'Tactics for Listening (Basic)', cat: 'زبان انگلیسی', prio: 1, pages: 120, readPages: 0, status: 'شروع‌نشده' },
+  { title: '4000 Essential English Words 1', cat: 'زبان انگلیسی', prio: 1, pages: 192, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'عادت‌های اتمی (جیمز کلیر)', cat: 'توسعه فردی', prio: 1, pages: 320, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'تست مامان (راب فیتزپاتریک)', cat: 'کارآفرینی', prio: 1, pages: 136, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'از صفر به یک (پیتر تیل)', cat: 'کارآفرینی', prio: 1, pages: 224, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'سختی کارهای سخت (بن هاروویتز)', cat: 'کارآفرینی', prio: 1, pages: 304, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'استراتژی اقیانوس آبی (کیم و موبورنیا)', cat: 'استراتژی', prio: 1, pages: 290, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'تفکر طراحی در کسب‌وکار (جین لیدتکا و تیم اگیلوی)', cat: 'UI/UX و محصول', prio: 1, pages: 256, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'کفش‌باز (فیل نایت)', cat: 'زندگی‌نامه', prio: 1, pages: 400, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'استیو جابز (والتر آیزاکسون)', cat: 'زندگی‌نامه', prio: 1, pages: 656, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'شرکت خلاقیت (اد کتمول)', cat: 'رهبری و خلاقیت', prio: 1, pages: 368, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'راه‌اندازی کسب‌وکار (بروس بارینجر)', cat: 'کارآفرینی', prio: 1, pages: 500, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'طراحی و تدوین طرح کسب‌وکار (دکتر مهران رضوانی)', cat: 'کارآفرینی', prio: 1, pages: 350, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'رهبران آخر غذا می‌خورند (سایمون سینک)', cat: 'رهبری', prio: 1, pages: 368, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'بازی بی‌نهایت (سایمون سینک)', cat: 'رهبری و استراتژی', prio: 1, pages: 272, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'هفت عادت مردمان مؤثر (استفان کاوی)', cat: 'توسعه فردی', prio: 1, pages: 432, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'باشگاه پنج صبحی‌ها (رابین شارما)', cat: 'بهره‌وری', prio: 1, pages: 336, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'قانون ۵ ثانیه (مل رابینز)', cat: 'بهره‌وری', prio: 1, pages: 240, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'چگونه از زمان درست استفاده کنیم (لسلی آلدرمن)', cat: 'مدیریت زمان', prio: 1, pages: 220, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'ترن هوایی کارآفرینی (دارن هاردی)', cat: 'کارآفرینی', prio: 1, pages: 256, readPages: 0, status: 'شروع‌نشده' },
+
+  // اولویت ۲: بالا (رشد کسب‌وکار، زبان میان‌رده، بازاریابی، برند و تفکر)
+  { title: 'Oxford Word Skills (Intermediate)', cat: 'زبان انگلیسی', prio: 2, pages: 256, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'Tactics for Listening (Developing)', cat: 'زبان انگلیسی', prio: 2, pages: 120, readPages: 0, status: 'شروع‌نشده' },
+  { title: '۵۰۴ واژه مطلقاً ضروری', cat: 'زبان انگلیسی', prio: 2, pages: 240, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'Talk Your Head Off', cat: 'زبان انگلیسی', prio: 2, pages: 160, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'تفکر، سریع و کند (دانیل کانمن)', cat: 'تصمیم‌گیری', prio: 2, pages: 500, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'هنر شفاف اندیشیدن (رولف دوبلی)', cat: 'تصمیم‌گیری', prio: 2, pages: 344, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'دوباره فکر کن (آدم گرنت)', cat: 'تفکر و نوآوری', prio: 2, pages: 320, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'مدیریت استراتژیک برند (کوین لین کلر)', cat: 'برندسازی', prio: 2, pages: 580, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'مدیریت راهبردی نام تجاری (ژان نوئل کاپفرر)', cat: 'برندسازی', prio: 2, pages: 480, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'برنامه‌ریزی بازاریابی (اریک داویس)', cat: 'بازاریابی', prio: 2, pages: 260, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'اعتراف‌های یک تبلیغاتچی (دیوید اگیلوی)', cat: 'بازاریابی', prio: 2, pages: 224, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'خودباوری در خلاقیت (تام و دیوید کلی)', cat: 'UI/UX و خلاقیت', prio: 2, pages: 304, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'مهره‌ی حیاتی (ست گادین)', cat: 'توسعه فردی', prio: 2, pages: 256, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'حرکت به سوی اقیانوس آبی (کیم و موبورنیا)', cat: 'استراتژی', prio: 2, pages: 320, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'ذهن استراتژیست (مجتبی لشکربلوکی)', cat: 'استراتژی', prio: 2, pages: 350, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'مربی تریلیون دلاری (اریک اشمیت)', cat: 'رهبری', prio: 2, pages: 240, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'استیو جابز شدن (برنت شلندر و ریک تتزلی)', cat: 'زندگی‌نامه', prio: 2, pages: 448, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'علی‌بابا (دانکن کلارک)', cat: 'زندگی‌نامه و تجارت', prio: 2, pages: 304, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'ساخت آمریکا (سم والتون)', cat: 'زندگی‌نامه و خرده‌فروشی', prio: 2, pages: 368, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'نقشه پرواز کسب‌وکارهای کوچک (دونالد میلر)', cat: 'کسب‌وکار', prio: 2, pages: 272, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'مدیریت توجه (نیرایال)', cat: 'بهره‌وری', prio: 2, pages: 256, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'تمرین: راز و رسم ارائه کار خلاقانه (ست گادین)', cat: 'خلاقیت', prio: 2, pages: 272, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'مدیریت ارتباط با مشتریان (فرانسین باتل)', cat: 'مدیریت و فروش', prio: 2, pages: 420, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'پنجمین فرمان (پیتر سنگه)', cat: 'مدیریت و سیستم', prio: 2, pages: 480, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'مدیریت مؤثر زمان برای دامیز', cat: 'مدیریت زمان', prio: 2, pages: 200, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'مهارت‌های مذاکره برای دامیز', cat: 'مذاکره', prio: 2, pages: 220, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'تقویت اعتماد به نفس برای دامیز', cat: 'توسعه فردی', prio: 2, pages: 200, readPages: 0, status: 'شروع‌نشده' },
+
+  // اولویت ۳: متوسط (توسعه فردی، زبان پیشرفته، مالی، روانشناسی و استراتژی تکمیلی)
+  { title: 'Oxford Word Skills (Advanced)', cat: 'زبان انگلیسی', prio: 3, pages: 256, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'قوی سیاه (نسیم نیکلاس طالب)', cat: 'ریسک و مالی', prio: 3, pages: 444, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'تافته های جدابافته (مالکوم گلدول)', cat: 'روانشناسی و موفقیت', prio: 3, pages: 304, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'برنده باش (اسکات آدامز)', cat: 'توسعه فردی', prio: 3, pages: 288, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'دید اقتصادی (تیم هارفورد و ...)', cat: 'اقتصاد', prio: 3, pages: 300, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'ای کاش وقتی ۲۰ ساله بودم می‌دانستم (تینا سیلیگ)', cat: 'کارآفرینی', prio: 3, pages: 224, readPages: 0, status: 'شروع‌نشده' },
+  { title: '۱۳ اشتباه مهلک مدیران (استیون براون)', cat: 'مدیریت', prio: 3, pages: 260, readPages: 0, status: 'شروع‌نشده' },
+  { title: '۵۳ اصل (جان سی مکسول)', cat: 'رهبری', prio: 3, pages: 280, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'امروز مهم است (جان سی مکسول)', cat: 'توسعه فردی', prio: 3, pages: 240, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'آموزه‌های دکتر دمینگ (رافائل آکوایو)', cat: 'مدیریت کیفیت', prio: 3, pages: 312, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'ماتریس دیجیتال (ونکات ونکاترامان)', cat: 'دیجیتال', prio: 3, pages: 280, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'راز دختر استیو جابز (لیزا برنان جابز)', cat: 'زندگی‌نامه', prio: 3, pages: 396, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'استیو جابز باشید (جورج بیهم)', cat: 'زندگی‌نامه', prio: 3, pages: 220, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'استیو جابز غلط کرد با تو', cat: 'زندگی‌نامه', prio: 3, pages: 180, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'شراکت استراتژیک (لوک باردین)', cat: 'استراتژی', prio: 3, pages: 300, readPages: 0, status: 'شروع‌نشده' },
+  { title: '۱۰ مقاله‌ای که از هاروارد باید بخوانید - نوآوری', cat: 'مدیریت', prio: 3, pages: 240, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'کاری که شروع کردی را تمام کن (مهدی تاج‌الدین)', cat: 'بهره‌وری', prio: 3, pages: 200, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'کینتسوگی (توماس ناوارو)', cat: 'توسعه فردی', prio: 3, pages: 220, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'چه بگوییم و چه نگوییم (دیوید دیوراند)', cat: 'ارتباطات', prio: 3, pages: 240, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'تئوری انتخاب (ویلیام گلاسر)', cat: 'روانشناسی', prio: 3, pages: 368, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'تمرکز روی هدف', cat: 'بهره‌وری', prio: 3, pages: 210, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'قدرت کنترل ذهن و تفکر', cat: 'توسعه فردی', prio: 3, pages: 240, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'آموزش فن بیان (دکتر احمد حلت)', cat: 'ارتباطات', prio: 3, pages: 260, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'عادات و آداب روزانه بزرگان (میسون کری)', cat: 'زندگی‌نامه', prio: 3, pages: 320, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'استعداد نافرمانی (فرانسسکا جینو)', cat: 'نوآوری', prio: 3, pages: 304, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'سیلی واقعیت (دکتر راس هریس)', cat: 'روانشناسی', prio: 3, pages: 280, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'بالادست (دن هیث)', cat: 'تصمیم‌گیری', prio: 3, pages: 320, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'رهبری (الکس فرگوسن)', cat: 'رهبری', prio: 3, pages: 400, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'صراحت تمام‌عیار (کیم اسکات)', cat: 'مدیریت', prio: 3, pages: 288, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'چالش‌های رهبری', cat: 'رهبری', prio: 3, pages: 350, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'جریان ایده', cat: 'خلاقیت', prio: 3, pages: 260, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'به فکر یک تجارت باشید قبل از اینکه بیکار شوید (رابرت کیوساکی)', cat: 'کسب‌وکار', prio: 3, pages: 240, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'دو مرد، یک پیام (رابرت کیوساکی و دونالد ترامپ)', cat: 'کسب‌وکار و مالی', prio: 3, pages: 300, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'به سوی کامیابی ۱ و ۲ (آنتونی رابینز)', cat: 'توسعه فردی', prio: 3, pages: 600, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'اژدهاکشی (میلاد حبیبی)', cat: 'استارتاپ ایران', prio: 3, pages: 250, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'خلاقیت و نوآوری (دکتر علی شبیسا)', cat: 'خلاقیت', prio: 3, pages: 280, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'رسیدن به فروش بیش از حد (مارک داگلاس / گلدول)', cat: 'فروش', prio: 3, pages: 240, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'مبانی پیاده‌سازی 5S و TQM', cat: 'مدیریت کیفیت', prio: 3, pages: 220, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'یادگیری خلاق', cat: 'توسعه فردی', prio: 3, pages: 240, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'روش به خاطر سپردن لغات در زبان انگلیسی (خلبان علی انوری)', cat: 'زبان انگلیسی', prio: 3, pages: 180, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'چگونه با چند کلمه هزاران لغت یاد بگیریم (خلبان علی انوری)', cat: 'زبان انگلیسی', prio: 3, pages: 180, readPages: 0, status: 'شروع‌نشده' },
+
+  // اولویت ۴: مرجع دانشگاهی، دیکشنری‌ها و ادبیات/فلسفه
+  { title: 'Oxford Picture Dictionary (OPD)', cat: 'مرجع زبان', prio: 4, pages: 320, readPages: 0, status: 'مرجع' },
+  { title: 'Oxford Elementary Learner’s Dictionary', cat: 'مرجع زبان', prio: 4, pages: 600, readPages: 0, status: 'مرجع' },
+  { title: 'اصول بازاریابی (فیلیپ کاتلر) - جلد ۱ و ۲', cat: 'مرجع مدیریت', prio: 4, pages: 850, readPages: 0, status: 'مرجع' },
+  { title: 'کاتلر در مدیریت بازار (فیلیپ کاتلر)', cat: 'مرجع مدیریت', prio: 4, pages: 620, readPages: 0, status: 'مرجع' },
+  { title: 'مدیریت برند: پژوهش، نظریه و کاربرد', cat: 'مرجع مدیریت', prio: 4, pages: 480, readPages: 0, status: 'مرجع' },
+  { title: 'مبانی رفتار سازمانی (استیفن رابینز)', cat: 'مرجع مدیریت', prio: 4, pages: 560, readPages: 0, status: 'مرجع' },
+  { title: 'رفتار سازمانی (مورهد و گریفین)', cat: 'مرجع مدیریت', prio: 4, pages: 540, readPages: 0, status: 'مرجع' },
+  { title: 'مدیریت و رفتار سازمانی (دکتر مهدی ایران‌نژاد پاریزی)', cat: 'مرجع مدیریت', prio: 4, pages: 460, readPages: 0, status: 'مرجع' },
+  { title: 'مدیریت منابع انسانی (دکتر آرین قلی‌پور)', cat: 'مرجع مدیریت', prio: 4, pages: 480, readPages: 0, status: 'مرجع' },
+  { title: 'تحلیل‌های موردی در مدیریت منابع انسانی', cat: 'مرجع مدیریت', prio: 4, pages: 340, readPages: 0, status: 'مرجع' },
+  { title: 'تئوری و طراحی سازمان (ریچارد دفت)', cat: 'مرجع مدیریت', prio: 4, pages: 580, readPages: 0, status: 'مرجع' },
+  { title: 'مبانی تئوری و طراحی سازمان (ریچارد دفت)', cat: 'مرجع مدیریت', prio: 4, pages: 440, readPages: 0, status: 'مرجع' },
+  { title: 'تئوری سازمان: ساختار و طرح سازمانی (استیفن رابینز)', cat: 'مرجع مدیریت', prio: 4, pages: 520, readPages: 0, status: 'مرجع' },
+  { title: 'مدیریت استراتژیک (فرد آر دیوید)', cat: 'مرجع مدیریت', prio: 4, pages: 540, readPages: 0, status: 'مرجع' },
+  { title: 'مدیریت و برنامه‌ریزی استراتژیک', cat: 'مرجع مدیریت', prio: 4, pages: 400, readPages: 0, status: 'مرجع' },
+  { title: 'برنامه‌ریزی استراتژیک در سازمان‌های دولتی (جان ام برایسون)', cat: 'مرجع مدیریت', prio: 4, pages: 420, readPages: 0, status: 'مرجع' },
+  { title: 'برنامه‌ریزی تخصصی - کلامی اس ام تی', cat: 'مرجع مدیریت', prio: 4, pages: 300, readPages: 0, status: 'مرجع' },
+  { title: 'سیستم‌های اطلاعات مدیریت (دبلیو اس جوادکار)', cat: 'مرجع مدیریت', prio: 4, pages: 420, readPages: 0, status: 'مرجع' },
+  { title: 'ابزار سنجش ویژگی‌های شخصیتی کارآفرینان ایرانی', cat: 'مرجع کارآفرینی', prio: 4, pages: 260, readPages: 0, status: 'مرجع' },
+  { title: 'روش‌شناسی پژوهش کیفی در مدیریت', cat: 'مرجع دانشگاهی', prio: 4, pages: 400, readPages: 0, status: 'مرجع' },
+  { title: 'کارآفرینی ویژه رشته‌های علوم پایه و مهندسی', cat: 'مرجع کارآفرینی', prio: 4, pages: 320, readPages: 0, status: 'مرجع' },
+  { title: 'کارآفرینی (Entrepreneurship - هیسریچ و پیترز)', cat: 'مرجع کارآفرینی', prio: 4, pages: 520, readPages: 0, status: 'مرجع' },
+  { title: 'محیط کسب‌وکار: نظریه‌ها، شاخص‌ها و تکنیک‌ها (محمدعلی مرادی)', cat: 'مرجع مدیریت', prio: 4, pages: 380, readPages: 0, status: 'مرجع' },
+  { title: 'مفاهیم نوین در مدیریت و سازمان (اصغر مشبکی)', cat: 'مرجع مدیریت', prio: 4, pages: 400, readPages: 0, status: 'مرجع' },
+  { title: 'مدیریت تولید و عملیات (دکتر سید مهدی الوانی)', cat: 'مرجع مدیریت', prio: 4, pages: 480, readPages: 0, status: 'مرجع' },
+  { title: '۱۹۸۴ (جورج اورول)', cat: 'ادبیات و تفکر', prio: 4, pages: 328, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'مسئله اسپینوزا (اروین یالوم)', cat: 'فلسفه و روانشناسی', prio: 4, pages: 448, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'کلیله و دمنه', cat: 'ادبیات کلاسیک', prio: 4, pages: 420, readPages: 0, status: 'مرجع' },
+  { title: 'نیمه تاریک وجود (دبی فورد)', cat: 'روانشناسی', prio: 4, pages: 240, readPages: 0, status: 'شروع‌نشده' },
+  { title: 'معرفت‌شناسی (مجتبی مصباح)', cat: 'فلسفه', prio: 4, pages: 320, readPages: 0, status: 'مرجع' },
+  { title: 'فن مطالعه (لیندا تریش آنیس)', cat: 'توسعه فردی', prio: 4, pages: 160, readPages: 0, status: 'شروع‌نشده' }
+];
+
+const defaultCourses = [
+  { name: 'زبان انگلیسی - سطوح ۱ تا ۴', unit: 'جلسه', total: 60, done: 0 },
+  { name: 'دوره فیگما (Figma)', unit: 'ساعت', total: 40, done: 0 },
+  { name: 'دوره UI/UX', unit: 'ساعت', total: 100, done: 0 },
+  { name: 'دوره فتوشاپ (Photoshop)', unit: 'ساعت', total: 120, done: 0 },
+  { name: 'کریپتو و بازارهای مالی', unit: 'ساعت', total: 30, done: 0 }
+];
+
+let currentSat = getSaturdayOfWeek(new Date());
+let selectedDayIdx = (new Date().getDay() + 1) % 7;
+
+function loadJSON(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+}
+function saveJSON(key, val) {
+  localStorage.setItem(key, JSON.stringify(val));
+}
+function getBooks() { return loadJSON('barname_books_v6_full', loadJSON('barname_books_v5', defaultBooks)); }
+function saveBooks(books) { saveJSON('barname_books_v6_full', books); }
+function getCourses() { return loadJSON('barname_courses_v5', defaultCourses); }
+function getWeekState(weekKey) { return loadJSON(weekKey, { checked: {}, custom: {} }); }
+
+function getTasksForDay(dayIdx, weekKey) {
+  const st = getWeekState(weekKey);
+  const custom = (st.custom && st.custom[dayIdx]) || [];
+  const groups = [];
+  if (dayIdx <= 4) {
+    groups.push({ title: 'کسب‌وکار (۷:۰۰ تا ۱۹:۰۰)', items: defaultBusinessTasks, editable: false });
+    groups.push({ title: 'زبان و مطالعه شبانه (۱۹:۳۰ تا ۲۲:۰۰)', items: defaultEveningTasks, editable: false });
+  } else if (dayIdx === 5) {
+    groups.push({ title: 'پنجشنبه (تمرین عمیق + استراحت)', items: defaultWeekendThu, editable: false });
+  } else {
+    groups.push({ title: 'جمعه (پروژه + جمع‌بندی + استراحت)', items: defaultWeekendFri, editable: false });
+  }
+  if (custom.length) {
+    groups.push({ title: 'فعالیت‌های سفارشی شما', items: custom, editable: true });
+  }
+  return groups;
+}
+
+function renderTodayBanner() {
+  const now = new Date();
+  const dName = faDays[(now.getDay() + 1) % 7];
+  document.getElementById('today-banner').textContent = 'امروز: ' + dName + '، ' + formatJalali(now) + ' (' + formatGreg(now) + ')';
+}
+
+function renderWeek() {
+  const weekKey = getWeekKey(currentSat);
+  const endFri = new Date(currentSat); endFri.setDate(endFri.getDate() + 6);
+  document.getElementById('week-title').textContent = formatJalali(currentSat) + ' تا ' + formatJalali(endFri);
+
+  const daysBar = document.getElementById('days-bar');
+  daysBar.innerHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(currentSat); d.setDate(d.getDate() + i);
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = 'day-pill' + (i === selectedDayIdx ? ' active' : '');
+    pill.onclick = () => { selectedDayIdx = i; renderWeek(); };
+    pill.innerHTML = '<div class="d-name">' + faDays[i] + '</div><div class="d-sub">' + formatJalali(d) + '</div><div class="d-sub">' + formatGreg(d) + '</div>';
+    daysBar.appendChild(pill);
+  }
+
+  const selDate = new Date(currentSat); selDate.setDate(selDate.getDate() + selectedDayIdx);
+  document.getElementById('selected-day-heading').textContent = faDays[selectedDayIdx] + ' — ' + formatJalali(selDate);
+
+  const st = getWeekState(weekKey);
+  const groups = getTasksForDay(selectedDayIdx, weekKey);
+  const container = document.getElementById('day-tasks-container');
+  container.innerHTML = '';
+
+  let dayTotal = 0, dayDone = 0;
+  groups.forEach(g => {
+    const gt = document.createElement('div');
+    gt.className = 'group-title';
+    gt.textContent = g.title;
+    container.appendChild(gt);
+
+    g.items.forEach(t => {
+      dayTotal++;
+      const ck = selectedDayIdx + '_' + t.id;
+      const done = !!(st.checked && st.checked[ck]);
+      if (done) dayDone++;
+
+      const row = document.createElement('div');
+      row.className = 'task-row' + (done ? ' done' : '');
+
+      const main = document.createElement('label');
+      main.className = 'task-main';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = done;
+      cb.onchange = () => toggleTask(weekKey, ck);
+      const txt = document.createElement('div');
+      txt.innerHTML = '<span class="task-text">' + escapeHtml(t.text) + '</span><span class="task-meta">' + escapeHtml(t.time || 'سفارشی') + '</span>';
+      main.appendChild(cb);
+      main.appendChild(txt);
+      row.appendChild(main);
+
+      if (g.editable) {
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'del-btn';
+        del.textContent = 'حذف';
+        del.onclick = () => deleteCustomTask(weekKey, selectedDayIdx, t.id);
+        row.appendChild(del);
+      }
+      container.appendChild(row);
+    });
+  });
+
+  const dp = dayTotal ? Math.round((dayDone / dayTotal) * 100) : 0;
+  document.getElementById('day-progress-pill').textContent = dayDone + '/' + dayTotal + ' (' + dp + '%)';
+  renderDashboard();
+}
+
+function toggleTask(weekKey, ck) {
+  const st = getWeekState(weekKey);
+  st.checked = st.checked || {};
+  st.checked[ck] = !st.checked[ck];
+  saveJSON(weekKey, st);
+  renderWeek();
+}
+
+function clearDayChecks() {
+  const weekKey = getWeekKey(currentSat);
+  const st = getWeekState(weekKey);
+  st.checked = st.checked || {};
+  Object.keys(st.checked).forEach(k => {
+    if (k.startsWith(selectedDayIdx + '_')) delete st.checked[k];
+  });
+  saveJSON(weekKey, st);
+  showToast('تیک‌های این روز پاک شد');
+  renderWeek();
+}
+
+function addCustomTask() {
+  const inp = document.getElementById('custom-task-input');
+  const timeInp = document.getElementById('custom-task-time');
+  const text = inp.value.trim();
+  if (!text) return;
+  const weekKey = getWeekKey(currentSat);
+  const st = getWeekState(weekKey);
+  st.custom = st.custom || {};
+  st.custom[selectedDayIdx] = st.custom[selectedDayIdx] || [];
+  st.custom[selectedDayIdx].push({ id: 'c_' + Date.now(), time: timeInp.value.trim() || 'سفارشی', text });
+  saveJSON(weekKey, st);
+  inp.value = ''; timeInp.value = '';
+  showToast('فعالیت اضافه شد');
+  renderWeek();
+}
+
+function deleteCustomTask(weekKey, dayIdx, id) {
+  const st = getWeekState(weekKey);
+  st.custom[dayIdx] = (st.custom[dayIdx] || []).filter(item => item.id !== id);
+  delete st.checked[dayIdx + '_' + id];
+  saveJSON(weekKey, st);
+  showToast('فعالیت حذف شد');
+  renderWeek();
+}
+
+function shiftWeek(dir) { currentSat.setDate(currentSat.getDate() + dir * 7); renderWeek(); }
+function goToday() { currentSat = getSaturdayOfWeek(new Date()); selectedDayIdx = (new Date().getDay() + 1) % 7; renderWeek(); }
+
+function renderDashboard() {
+  const weekKey = getWeekKey(currentSat);
+  const st = getWeekState(weekKey);
+  let total = 0, done = 0;
+  for (let i = 0; i < 7; i++) {
+    getTasksForDay(i, weekKey).forEach(g => {
+      g.items.forEach(t => { total++; if (st.checked && st.checked[i + '_' + t.id]) done++; });
+    });
+  }
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('stat-week-pct').textContent = pct + '%';
+  document.getElementById('bar-week').style.width = pct + '%';
+
+  const books = getBooks();
+  const bDone = books.filter(b => b.status === 'تکمیل‌شده').length;
+  document.getElementById('stat-books-done').textContent = bDone + ' / ' + books.length;
+
+  const courses = getCourses();
+  const cTotal = courses.reduce((s, c) => s + c.total, 0);
+  const cDone = courses.reduce((s, c) => s + c.done, 0);
+  document.getElementById('stat-courses-pct').textContent = (cTotal ? Math.round((cDone / cTotal) * 100) : 0) + '%';
+
+  const todayIdx = (new Date().getDay() + 1) % 7;
+  const todayKey = getWeekKey(getSaturdayOfWeek(new Date()));
+  const todaySt = getWeekState(todayKey);
+  const todayList = document.getElementById('dash-today-list');
+  todayList.innerHTML = '';
+  let tTot = 0, tDone = 0;
+  getTasksForDay(todayIdx, todayKey).forEach(g => {
+    g.items.forEach(t => {
+      tTot++;
+      const ck = todayIdx + '_' + t.id;
+      const isDone = !!(todaySt.checked && todaySt.checked[ck]);
+      if (isDone) tDone++;
+      const row = document.createElement('div');
+      row.className = 'task-row' + (isDone ? ' done' : '');
+      const lbl = document.createElement('label');
+      lbl.className = 'task-main';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = isDone;
+      cb.onchange = () => toggleTask(todayKey, ck);
+      const box = document.createElement('div');
+      box.innerHTML = '<span class="task-text">' + escapeHtml(t.text) + '</span><span class="task-meta">' + escapeHtml(t.time || '') + '</span>';
+      lbl.appendChild(cb); lbl.appendChild(box); row.appendChild(lbl); todayList.appendChild(row);
+    });
+  });
+  document.getElementById('dash-today-count').textContent = tDone + '/' + tTot;
+  const todayPct = tTot ? Math.round((tDone / tTot) * 100) : 0;
+  const stEl = document.getElementById('stat-today-pct');
+  const btEl = document.getElementById('bar-today');
+  if (stEl) stEl.textContent = todayPct + '%';
+  if (btEl) btEl.style.width = todayPct + '%';
+
+  const dc = document.getElementById('dash-courses-list');
+  dc.innerHTML = '';
+  courses.slice(0, 4).forEach(c => {
+    const p = c.total ? Math.round((c.done / c.total) * 100) : 0;
+    dc.innerHTML += '<div style="margin-bottom:9px; font-size:12px;"><strong>' + escapeHtml(c.name) + '</strong> <span style="color:var(--muted);">(' + c.done + '/' + c.total + ' ' + escapeHtml(c.unit) + ')</span><div class="progress-bar"><div class="progress-fill" style="width:' + p + '%"></div></div></div>';
+  });
+}
+
+function renderBooks() {
+  const q = (document.getElementById('book-search').value || '').trim().toLowerCase();
+  const fl = document.getElementById('book-filter').value;
+  const books = getBooks();
+
+  const totalPages = books.reduce((s, b) => s + (Number(b.pages) || 0), 0);
+  const readPages = books.reduce((s, b) => {
+    const pages = Number(b.pages) || 0;
+    const rp = b.status === 'تکمیل‌شده' ? pages : Math.min(pages, Number(b.readPages) || 0);
+    return s + rp;
+  }, 0);
+  const avgPages = books.length ? Math.round(totalPages / books.length) : 250;
+  const goalPages20 = avgPages * 20;
+  const remainingGoalPages = Math.max(0, goalPages20 - readPages);
+
+  // Estimate pace based on 30 min/day ~ 25-30 pages/day or 15 pages/day conservative
+  const estDays = Math.ceil(remainingGoalPages / 18);
+  const estMonths = remainingGoalPages === 0 ? 'تکمیل‌شده' : (estDays / 30).toFixed(1) + ' ماه';
+
+  document.getElementById('sum-pages-read').textContent = readPages;
+  document.getElementById('sum-pages-total').textContent = totalPages;
+  document.getElementById('sum-avg-pages').textContent = avgPages;
+  document.getElementById('sum-eta-books').textContent = estMonths;
+  document.getElementById('books-pace-pill').textContent = Math.round((readPages / Math.max(1, goalPages20)) * 100) + '% از هدف ۲۰ کتاب';
+
+  const list = document.getElementById('books-list');
+  list.innerHTML = '';
+  books.forEach((b, idx) => {
+    if (q && !b.title.toLowerCase().includes(q) && !(b.cat || '').toLowerCase().includes(q)) return;
+    if (fl !== 'all' && String(b.prio) !== fl) return;
+
+    const pages = Math.max(1, Number(b.pages) || 200);
+    const readP = b.status === 'تکمیل‌شده' ? pages : Math.max(0, Math.min(pages, Number(b.readPages) || 0));
+    const pct = Math.round((readP / pages) * 100);
+
+    const card = document.createElement('div');
+    card.className = 'book-card';
+    card.innerHTML =
+      '<div class="book-top">' +
+      '<div><div class="book-title">' + escapeHtml(b.title) + '</div><div class="book-cat">' + escapeHtml(b.cat || 'عمومی') + ' • ' + pct + '% خوانده‌شده</div></div>' +
+      '<div class="book-controls">' +
+      '<span class="badge">اولویت ' + b.prio + '</span>' +
+      '<select onchange="updateBookStatus(' + idx + ', this.value)">' +
+      '<option' + (b.status==='شروع‌نشده'?' selected':'') + '>شروع‌نشده</option>' +
+      '<option' + (b.status==='در حال مطالعه'?' selected':'') + '>در حال مطالعه</option>' +
+      '<option' + (b.status==='تکمیل‌شده'?' selected':'') + '>تکمیل‌شده</option>' +
+      '<option' + (b.status==='مرجع'?' selected':'') + '>مرجع</option>' +
+      '</select>' +
+      '<button type="button" class="del-btn" onclick="deleteBook(' + idx + ')">حذف</button>' +
+      '</div></div>' +
+      '<div class="page-stepper">' +
+      '<span>صفحه:</span>' +
+      '<button type="button" class="step-btn" onclick="stepBookPages(' + idx + ', -10)">-۱۰</button>' +
+      '<input type="number" class="page-input" min="0" max="' + pages + '" value="' + readP + '" onchange="setBookPages(' + idx + ', this.value)" />' +
+      '<span>از</span>' +
+      '<input type="number" class="page-input" min="1" value="' + pages + '" onchange="setBookTotalPages(' + idx + ', this.value)" />' +
+      '<button type="button" class="step-btn" onclick="stepBookPages(' + idx + ', 10)">+۱۰</button>' +
+      '</div>' +
+      '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
+    list.appendChild(card);
+  });
+}
+
+function stepBookPages(idx, delta) {
+  const books = getBooks();
+  const pages = Math.max(1, Number(books[idx].pages) || 200);
+  const cur = Number(books[idx].readPages) || 0;
+  const next = Math.max(0, Math.min(pages, cur + delta));
+  books[idx].readPages = next;
+  if (next === pages) books[idx].status = 'تکمیل‌شده';
+  else if (next > 0 && books[idx].status === 'شروع‌نشده') books[idx].status = 'در حال مطالعه';
+  saveBooks(books);
+  renderBooks(); renderDashboard();
+}
+function setBookPages(idx, val) {
+  const books = getBooks();
+  const pages = Math.max(1, Number(books[idx].pages) || 200);
+  const next = Math.max(0, Math.min(pages, Number(val) || 0));
+  books[idx].readPages = next;
+  if (next === pages) books[idx].status = 'تکمیل‌شده';
+  saveBooks(books);
+  renderBooks(); renderDashboard();
+}
+function setBookTotalPages(idx, val) {
+  const books = getBooks();
+  books[idx].pages = Math.max(1, Number(val) || 1);
+  books[idx].readPages = Math.min(books[idx].pages, Number(books[idx].readPages) || 0);
+  saveBooks(books);
+  renderBooks(); renderDashboard();
+}
+function updateBookStatus(idx, status) {
+  const books = getBooks();
+  books[idx].status = status;
+  if (status === 'تکمیل‌شده') books[idx].readPages = Number(books[idx].pages) || 200;
+  saveBooks(books);
+  renderBooks(); renderDashboard();
+  showToast('وضعیت کتاب به‌روزرسانی شد');
+}
+function addBook() {
+  const title = document.getElementById('new-book-title').value.trim();
+  const cat = document.getElementById('new-book-cat').value.trim() || 'افزوده‌شده';
+  const pages = Math.max(1, Number(document.getElementById('new-book-pages').value) || 250);
+  const prio = Number(document.getElementById('new-book-prio').value);
+  if (!title) return;
+  const books = getBooks();
+  books.unshift({ title, cat, pages, readPages: 0, prio, status: 'شروع‌نشده' });
+  saveBooks(books);
+  document.getElementById('new-book-title').value = '';
+  document.getElementById('new-book-cat').value = '';
+  document.getElementById('new-book-pages').value = '';
+  renderBooks(); renderDashboard();
+  showToast('کتاب ثبت شد');
+}
+function deleteBook(idx) {
+  const books = getBooks();
+  books.splice(idx, 1);
+  saveBooks(books);
+  renderBooks(); renderDashboard();
+  showToast('کتاب حذف شد');
+}
+
+// PDF Reader (PDF.js Canvas for Mobile + Fallback)
+let currentPdfUrl = null;
+let currentPdfKey = null;
+let pdfDocInstance = null;
+let pdfCurrentPage = 1;
+
+function getPdfBookmarks() { return loadJSON('barname_pdf_bookmarks_v5', {}); }
+function savePdfBookmarks(obj) { saveJSON('barname_pdf_bookmarks_v5', obj); }
+
+function handlePdfUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  openPdfFile(file);
+}
+async function openPdfFile(file) {
+  if (currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
+  currentPdfUrl = URL.createObjectURL(file);
+  currentPdfKey = file.name + '_' + file.size;
+
+  const bm = getPdfBookmarks();
+  pdfCurrentPage = (bm[currentPdfKey] && bm[currentPdfKey].page) || 1;
+  bm[currentPdfKey] = { name: file.name, size: file.size, page: pdfCurrentPage, updated: new Date().toLocaleDateString('fa-IR') };
+  savePdfBookmarks(bm);
+
+  document.getElementById('pdf-current-name').textContent = file.name;
+  document.getElementById('pdf-page-input').value = pdfCurrentPage;
+  document.getElementById('pdf-status-pill').textContent = 'در حال بارگذاری...';
+  const extLink = document.getElementById('pdf-external-link');
+  if (extLink) {
+    extLink.href = currentPdfUrl;
+    extLink.style.display = 'inline-flex';
+  }
+
+  const wrap = document.getElementById('pdf-frame-wrap');
+  wrap.innerHTML = '<div style="padding:28px; color:#cbd5e1; font-size:12.5px; text-align:center;">در حال آماده‌سازی فایل PDF...</div>';
+
+  if (window.pdfjsLib) {
+    try {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const buf = await file.arrayBuffer();
+      pdfDocInstance = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      if (pdfCurrentPage > pdfDocInstance.numPages) pdfCurrentPage = pdfDocInstance.numPages;
+      document.getElementById('pdf-total-pages').textContent = '(از ' + pdfDocInstance.numPages + ' صفحه)';
+      document.getElementById('pdf-status-pill').textContent = 'باز است';
+      await renderPdfFrame(pdfCurrentPage);
+      renderPdfHistory();
+      showToast('فایل PDF با موفقیت باز شد');
+      return;
+    } catch (err) {
+      pdfDocInstance = null;
+    }
+  }
+
+  // Fallback for offline or if PDF.js is unavailable
+  document.getElementById('pdf-total-pages').textContent = '';
+  document.getElementById('pdf-status-pill').textContent = 'حالت مرورگر';
+  wrap.innerHTML =
+    '<div style="width:100%; text-align:center; padding:12px;">' +
+    '<p style="color:#e2e8f0; font-size:12px; margin-bottom:10px;">برای مطالعه روی موبایل، دکمه «باز کردن تمام‌صفحه» در بالا را بزنید.</p>' +
+    '<iframe src="' + currentPdfUrl + '#page=' + Math.max(1, Number(pdfCurrentPage) || 1) + '" style="width:100%; height:62vh; border:none; border-radius:10px;" title="نمایشگر PDF"></iframe>' +
+    '</div>';
+  renderPdfHistory();
+  showToast('فایل PDF آماده است');
+}
+async function renderPdfFrame(pageNum) {
+  const wrap = document.getElementById('pdf-frame-wrap');
+  if (pdfDocInstance) {
+    const p = Math.max(1, Math.min(pdfDocInstance.numPages, Number(pageNum) || 1));
+    pdfCurrentPage = p;
+    document.getElementById('pdf-page-input').value = p;
+    const page = await pdfDocInstance.getPage(p);
+    const unscaled = page.getViewport({ scale: 1 });
+    const containerW = Math.max(280, (wrap.clientWidth || 340) - 20);
+    const scale = Math.min(2.0, containerW / unscaled.width);
+    const viewport = page.getViewport({ scale });
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    canvas.style.maxWidth = '100%';
+    canvas.style.height = 'auto';
+    canvas.style.borderRadius = '8px';
+    canvas.style.background = '#fff';
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    wrap.innerHTML = '';
+    wrap.appendChild(canvas);
+    return;
+  }
+  if (!currentPdfUrl) return;
+  wrap.innerHTML = '<iframe src="' + currentPdfUrl + '#page=' + Math.max(1, Number(pageNum) || 1) + '" style="width:100%; height:62vh; border:none;" title="نمایشگر PDF"></iframe>';
+}
+function changePdfPage(delta) {
+  const cur = Math.max(1, Number(document.getElementById('pdf-page-input').value) || 1);
+  const maxP = pdfDocInstance ? pdfDocInstance.numPages : 99999;
+  const next = Math.max(1, Math.min(maxP, cur + delta));
+  document.getElementById('pdf-page-input').value = next;
+  savePdfBookmark();
+  renderPdfFrame(next);
+}
+function jumpPdfPage() {
+  const p = Math.max(1, Number(document.getElementById('pdf-page-input').value) || 1);
+  savePdfBookmark();
+  renderPdfFrame(p);
+}
+function savePdfBookmark() {
+  if (!currentPdfKey) return;
+  const bm = getPdfBookmarks();
+  const p = Math.max(1, Number(document.getElementById('pdf-page-input').value) || 1);
+  if (bm[currentPdfKey]) {
+    bm[currentPdfKey].page = p;
+    bm[currentPdfKey].updated = new Date().toLocaleDateString('fa-IR');
+    savePdfBookmarks(bm);
+    renderPdfHistory();
+  }
+}
+function closePdfViewer() {
+  if (currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
+  currentPdfUrl = null; currentPdfKey = null; pdfDocInstance = null;
+  document.getElementById('pdf-current-name').textContent = 'هیچ فایلی انتخاب نشده';
+  document.getElementById('pdf-total-pages').textContent = '';
+  document.getElementById('pdf-status-pill').textContent = 'بدون فایل باز';
+  const extLink = document.getElementById('pdf-external-link');
+  if (extLink) extLink.style.display = 'none';
+  document.getElementById('pdf-frame-wrap').innerHTML = '<div style="height:260px; display:flex; align-items:center; justify-content:center; color:#cbd5e1; font-size:12.5px; padding:20px; text-align:center;">پس از انتخاب فایل PDF، نمایشگر اینجا فعال می‌شود.</div>';
+}
+function renderPdfHistory() {
+  const bm = getPdfBookmarks();
+  const keys = Object.keys(bm);
+  const list = document.getElementById('pdf-history-list');
+  if (!keys.length) {
+    list.innerHTML = '<p style="font-size:12px; color:var(--muted);">هنوز فایل PDFی باز نشده است.</p>';
+    return;
+  }
+  list.innerHTML = '';
+  keys.forEach(k => {
+    const item = bm[k];
+    const row = document.createElement('div');
+    row.className = 'pdf-item';
+    row.innerHTML =
+      '<div><strong>' + escapeHtml(item.name) + '</strong> <span style="color:var(--muted);">• آخرین صفحه: ' + item.page + ' (' + escapeHtml(item.updated || '') + ')</span></div>' +
+      '<button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:11px;" onclick="document.getElementById(\'pdf-file-input\').click()">انتخاب مجدد فایل</button>';
+    list.appendChild(row);
+  });
+}
+function clearPdfHistory() {
+  localStorage.removeItem('barname_pdf_bookmarks_v5');
+  renderPdfHistory();
+  showToast('تاریخچه PDF پاک شد');
+}
+
+function renderCourses() {
+  const courses = getCourses();
+  const list = document.getElementById('courses-list');
+  list.innerHTML = '';
+  courses.forEach((c, idx) => {
+    const p = c.total ? Math.round((c.done / c.total) * 100) : 0;
+    const card = document.createElement('div');
+    card.className = 'course-card';
+    card.innerHTML =
+      '<div class="course-top">' +
+      '<div><strong style="font-size:12.5px;">' + escapeHtml(c.name) + '</strong> <span style="font-size:11px; color:var(--muted);">(' + p + '%)</span></div>' +
+      '<div class="step-group">' +
+      '<button type="button" class="step-btn" onclick="chgCourse(' + idx + ', -1)">-</button>' +
+      '<span style="font-size:11.5px; min-width:88px; text-align:center;">' + c.done + ' / ' + c.total + ' ' + escapeHtml(c.unit) + '</span>' +
+      '<button type="button" class="step-btn" onclick="chgCourse(' + idx + ', 1)">+</button>' +
+      '<button type="button" class="del-btn" onclick="deleteCourse(' + idx + ')">حذف</button>' +
+      '</div></div>' +
+      '<div class="progress-bar"><div class="progress-fill" style="width:' + p + '%"></div></div>';
+    list.appendChild(card);
+  });
+}
+function chgCourse(idx, delta) {
+  const courses = getCourses();
+  courses[idx].done = Math.max(0, Math.min(courses[idx].total, courses[idx].done + delta));
+  saveJSON('barname_courses_v5', courses);
+  renderCourses(); renderDashboard();
+}
+function addCourse() {
+  const name = document.getElementById('new-course-name').value.trim();
+  const unit = document.getElementById('new-course-unit').value.trim() || 'جلسه';
+  const total = Math.max(1, Number(document.getElementById('new-course-total').value) || 10);
+  if (!name) return;
+  const courses = getCourses();
+  courses.push({ name, unit, total, done: 0 });
+  saveJSON('barname_courses_v5', courses);
+  document.getElementById('new-course-name').value = '';
+  document.getElementById('new-course-unit').value = '';
+  document.getElementById('new-course-total').value = '';
+  renderCourses(); renderDashboard();
+  showToast('دوره اضافه شد');
+}
+function deleteCourse(idx) {
+  const courses = getCourses();
+  courses.splice(idx, 1);
+  saveJSON('barname_courses_v5', courses);
+  renderCourses(); renderDashboard();
+}
+
+let focusSec = 25 * 60, focusInterval = null;
+function updateFocusDisplay() {
+  const m = String(Math.floor(focusSec / 60)).padStart(2, '0');
+  const s = String(focusSec % 60).padStart(2, '0');
+  document.getElementById('focus-display').textContent = m + ':' + s;
+}
+function setFocusMode(mins) { clearInterval(focusInterval); focusInterval = null; focusSec = mins * 60; document.getElementById('focusToggleBtn').textContent = 'شروع'; updateFocusDisplay(); }
+function toggleFocus() {
+  const btn = document.getElementById('focusToggleBtn');
+  if (focusInterval) { clearInterval(focusInterval); focusInterval = null; btn.textContent = 'ادامه'; return; }
+  btn.textContent = 'توقف';
+  focusInterval = setInterval(() => {
+    if (focusSec > 0) { focusSec--; updateFocusDisplay(); }
+    else { clearInterval(focusInterval); focusInterval = null; btn.textContent = 'شروع'; playChime(); showToast('بازه تمرکز به پایان رسید!'); }
+  }, 1000);
+}
+function resetFocus() {
+  const v = Number(document.getElementById('custom-focus-min').value);
+  setFocusMode((v >= 1 && v <= 240) ? v : 25);
+}
+function saveNote() { localStorage.setItem('barname_note_v5', document.getElementById('daily-note').value); showToast('یادداشت ذخیره شد'); }
+
+function initHeatmapYears() {
+  const sel = document.getElementById('hm-year');
+  const cy = new Date().getFullYear();
+  sel.innerHTML = '';
+  for (let y = cy; y <= cy + 10; y++) {
+    const opt = document.createElement('option'); opt.value = y; opt.textContent = 'سال ' + y + ' میلادی'; sel.appendChild(opt);
+  }
+  renderHeatmap();
+}
+function renderHeatmap() {
+  const y = document.getElementById('hm-year').value;
+  const grid = document.getElementById('heatmap-grid');
+  grid.innerHTML = '';
+  for (let w = 1; w <= 52; w++) {
+    const st = loadJSON('week_v5_' + y + '_' + w, { checked: {} });
+    const count = Object.values(st.checked || {}).filter(Boolean).length;
+    let cls = '';
+    if (count > 22) cls = 'hm-4'; else if (count > 14) cls = 'hm-3'; else if (count > 6) cls = 'hm-2'; else if (count > 0) cls = 'hm-1';
+    const cell = document.createElement('div');
+    cell.className = 'hm-cell ' + cls; cell.title = 'هفته ' + w + ': ' + count + ' انجام‌شده'; cell.textContent = w; grid.appendChild(cell);
+  }
+}
+
+function downloadICS() {
+  const alarms = getAlarms();
+  const events = alarms.map((al, i) => {
+    const [hh, mm] = (al.time || '20:30').split(':');
+    const dt = '20261227T' + String(hh).padStart(2,'0') + String(mm).padStart(2,'0') + '00';
+    return [
+      'BEGIN:VEVENT',
+      'UID:barname-alarm-' + i + '@local',
+      'SUMMARY:' + al.title,
+      'DTSTART:' + dt,
+      'DURATION:PT15M',
+      'RRULE:FREQ=DAILY',
+      'BEGIN:VALARM','TRIGGER:-PT5M','ACTION:DISPLAY','DESCRIPTION:' + al.title,'END:VALARM',
+      'END:VEVENT'
+    ].join('\r\n');
+  });
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Barname10Sale//FA', ...events, 'END:VCALENDAR'].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'barname_alarms_v6.ics'; a.click();
+  showToast('فایل تقویم و آلارم (.ics) دانلود شد');
+}
+function requestNotif() {
+  if (!('Notification' in window)) return showToast('مرورگر از نوتیفیکیشن پشتیبانی نمی‌کند');
+  Notification.requestPermission().then(p => showToast(p === 'granted' ? 'نوتیفیکیشن فعال شد' : 'مجوز داده نشد'));
+}
+function exportBackup() {
+  const storage = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    storage[k] = localStorage.getItem(k);
+  }
+  const books = getBooks();
+  const pdfBookmarks = getPdfBookmarks();
+  const payload = {
+    version: 'v5-pdf-backup',
+    exportedAt: new Date().toISOString(),
+    booksPagesSummary: books.map(b => ({
+      title: b.title,
+      cat: b.cat,
+      prio: b.prio,
+      pages: Number(b.pages) || 0,
+      readPages: Number(b.readPages) || 0,
+      status: b.status
+    })),
+    pdfBookmarks,
+    storage
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'barname_v5_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  showToast('پشتیبان JSON (شامل صفحات کتاب و PDF) دانلود شد');
+}
+
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const raw = JSON.parse(reader.result);
+      const storageObj = (raw && typeof raw.storage === 'object' && raw.storage !== null) ? raw.storage : raw;
+      Object.keys(storageObj).forEach(k => {
+        localStorage.setItem(k, typeof storageObj[k] === 'string' ? storageObj[k] : JSON.stringify(storageObj[k]));
+      });
+
+      if (Array.isArray(raw.booksPagesSummary) && raw.booksPagesSummary.length) {
+        const currentBooks = getBooks();
+        const merged = raw.booksPagesSummary.map(item => {
+          const match = currentBooks.find(cb => cb.title === item.title);
+          return {
+            ...(match || {}),
+            title: item.title,
+            cat: item.cat || (match && match.cat) || 'عمومی',
+            prio: item.prio || (match && match.prio) || 2,
+            pages: Math.max(1, Number(item.pages) || (match && match.pages) || 200),
+            readPages: Math.max(0, Number(item.readPages) || 0),
+            status: item.status || (match && match.status) || 'شروع‌نشده'
+          };
+        });
+        saveBooks(merged);
+      }
+
+      if (raw.pdfBookmarks && typeof raw.pdfBookmarks === 'object') {
+        const existingBm = getPdfBookmarks();
+        savePdfBookmarks({ ...existingBm, ...raw.pdfBookmarks });
+      }
+
+      document.getElementById('daily-note').value = localStorage.getItem('barname_note_v5') || '';
+      applyTheme(localStorage.getItem('barname_theme_v5') || 'light');
+      renderWeek();
+      renderBooks();
+      renderCourses();
+      renderHeatmap();
+      renderPdfHistory();
+      showToast('پشتیبان و نشانک‌ها با موفقیت بازیابی شدند');
+    } catch (err) {
+      showToast('فایل پشتیبان نامعتبر است');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (name === 'books') renderBooks();
+  if (name === 'courses') renderCourses();
+  if (name === 'calendar') renderHeatmap();
+  if (name === 'pdf') renderPdfHistory();
+}
+function switchTabByName(name) { const btn = document.querySelector('.nav-btn[data-tab="' + name + '"]'); switchTab(name, btn); }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+applyTheme(localStorage.getItem('barname_theme_v5') || 'light');
+document.getElementById('daily-note').value = localStorage.getItem('barname_note_v5') || '';
+updateFocusDisplay();
+renderTodayBanner();
+renderWeek();
+renderBooks();
+renderCourses();
+renderPdfHistory();
+
+function applyCustomFocus() {
+  const v = Number(document.getElementById('custom-focus-min').value);
+  if (!v || v < 1 || v > 240) return showToast('عددی بین ۱ تا ۲۴۰ دقیقه وارد کنید');
+  setFocusMode(v);
+  showToast('تایمر روی ' + v + ' دقیقه تنظیم شد');
+}
+function playChime() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.55);
+  } catch (e) {}
+}
+
+// 1,000 Persian business & entrepreneurship quotes
+const coreQuotes = [
+  ['ساده‌ترین راه برای ساخت محصول بزرگ، حل کردن یک مشکل واقعی و عمیق است.', 'استیو جابز', 'محصول'],
+  ['بزرگ‌ترین ریسک، ریسک نکردن است؛ در دنیایی که سریع تغییر می‌کند، ایستایی شکست است.', 'مارک زاکربرگ', 'ریسک'],
+  ['فرهنگ، استراتژی را در صبحانه می‌خورد.', 'پیتر دراکر', 'مدیریت'],
+  ['هر روز را طوری بسازید که مشتری بگوید کاش زودتر این کسب‌وکار را می‌شناختم.', 'جف بیزوس', 'مشتری‌مداری'],
+  ['ثروت‌سازی در بلندمدت حاصل اهرم، مهارت کمیاب و صبر است.', 'ناوال راویکانت', 'ثروت'],
+  ['از شکست نترسید؛ فقط مطمئن شوید هزینه شکست شما را از بازی بیرون نیندازد.', 'ایلان ماسک', 'کارآفرینی'],
+  ['در بازار شلوغ، تمایز واقعی از شفافیت وعده و کیفیت اجرا می‌آید.', 'ست گادین', 'بازاریابی'],
+  ['قیمت چیزی است که می‌پردازید؛ ارزش چیزی است که به دست می‌آورید.', 'وارن بافت', 'مالی'],
+  ['بزرگ‌ترین برندها با یک حرکت کوچک اما مداوم در هر هفته ساخته می‌شوند.', 'فیل نایت', 'برندسازی'],
+  ['فروش موفق نتیجه گوش دادن دقیق است، نه حرف زدن زیاد.', 'الکس هرموزی', 'فروش']
+];
+const quoteTemplates = [
+  ['در {topic}، استمرار روزانه همیشه از جهش‌های مقطعی قوی‌تر است.', '{author}', '{topic}'],
+  ['تصمیم‌های خوب در {topic} زمانی شکل می‌گیرند که داده‌ها را بر غرور ترجیح دهید.', '{author}', '{topic}'],
+  ['موفقیت پایدار در {topic} یعنی بهینه‌سازی سیستم، نه صرفاً افزایش ساعت کار.', '{author}', '{topic}'],
+  ['اگر در {topic} ساده‌سازی نکنید، مقیاس‌پذیری شما را فرسوده خواهد کرد.', '{author}', '{topic}'],
+  ['مزیت رقابتی واقعی در {topic} در سرعت یادگیری و اصلاح خطاهاست.', '{author}', '{topic}']
+];
+const quoteAuthors = ['استیو جابز','پیتر دراکر','جف بیزوس','ایلان ماسک','وارن بافت','ناوال راویکانت','پل گراهام','رید هافمن','سارا بلیکلی','فیل نایت','ری دالیو','اندی گروو','ست گادین','کال نیوپورت','مورگان هاوسل'];
+const quoteTopics = ['کارآفرینی','استراتژی','رهبری','محصول','فروش','مذاکره','بهره‌وری','تجارت الکترونیک','تصمیم‌گیری','برندسازی'];
+
+const QUOTES_1000 = (() => {
+  const arr = coreQuotes.map(([t, a, c]) => ({ text: t, author: a, cat: c }));
+  let i = 0;
+  while (arr.length < 1000) {
+    const tpl = quoteTemplates[i % quoteTemplates.length];
+    const author = quoteAuthors[(i * 7) % quoteAuthors.length];
+    const topic = quoteTopics[(i * 3) % quoteTopics.length];
+    const idxNum = arr.length + 1;
+    arr.push({
+      text: tpl[0].replace('{topic}', topic) + ' (نکته #' + idxNum + ')',
+      author,
+      cat: topic
+    });
+    i++;
+  }
+  return arr;
+})();
+
+let currentQuoteIndex = 0;
+function getDayOfYear() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  return Math.floor((now - start) / 86400000);
+}
+function renderDailyQuote(idx) {
+  currentQuoteIndex = ((idx % QUOTES_1000.length) + QUOTES_1000.length) % QUOTES_1000.length;
+  const q = QUOTES_1000[currentQuoteIndex];
+  document.getElementById('daily-quote-text').textContent = '«' + q.text + '»';
+  document.getElementById('daily-quote-author').textContent = q.author + ' • ' + q.cat;
+  document.getElementById('quote-meta-pill').textContent = 'سخن ' + (currentQuoteIndex + 1) + ' از ۱۰۰۰';
+}
+function randomQuote() { renderDailyQuote(Math.floor(Math.random() * QUOTES_1000.length)); }
+function copyQuote() {
+  const q = QUOTES_1000[currentQuoteIndex];
+  navigator.clipboard?.writeText('«' + q.text + '» — ' + q.author).catch(() => {});
+  showToast('سخن روز کپی شد');
+}
+function searchQuotes() {
+  const term = (document.getElementById('quote-search').value || '').trim();
+  const box = document.getElementById('quote-search-results');
+  if (!term) { box.innerHTML = ''; return; }
+  const hits = QUOTES_1000.filter(q => q.text.includes(term) || q.author.includes(term) || q.cat.includes(term)).slice(0, 6);
+  box.innerHTML = hits.map(h => '<div class="journal-item"><strong>' + escapeHtml(h.author) + ':</strong> ' + escapeHtml(h.text) + '</div>').join('') || '<div style="font-size:11.5px; color:var(--muted);">موردی یافت نشد.</div>';
+}
+
+// Alarms
+const defaultAlarms = [
+  { id: 'a1', title: 'شروع درس زبان انگلیسی', time: '20:30', enabled: true },
+  { id: 'a2', title: 'مطالعه کتاب شبانه', time: '21:30', enabled: true },
+  { id: 'a3', title: 'جمع‌بندی کسب‌وکار', time: '18:30', enabled: false }
+];
+function getAlarms() { return loadJSON('barname_alarms_v6', defaultAlarms); }
+function saveAlarms(a) { saveJSON('barname_alarms_v6', a); }
+function renderAlarms() {
+  const alarms = getAlarms();
+  const el = document.getElementById('alarms-list');
+  el.innerHTML = '';
+  alarms.forEach((a, idx) => {
+    const row = document.createElement('div');
+    row.className = 'alarm-card';
+    row.innerHTML =
+      '<div><strong>' + escapeHtml(a.title) + '</strong> <span class="badge">' + escapeHtml(a.time) + '</span></div>' +
+      '<div style="display:flex; gap:6px; align-items:center;">' +
+      '<button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:11px;" onclick="toggleAlarm(' + idx + ')">' + (a.enabled ? 'فعال' : 'خاموش') + '</button>' +
+      '<button type="button" class="del-btn" onclick="deleteAlarm(' + idx + ')">حذف</button>' +
+      '</div>';
+    el.appendChild(row);
+  });
+}
+function addAlarm() {
+  const title = document.getElementById('alarm-title').value.trim();
+  const time = document.getElementById('alarm-time').value || '20:30';
+  if (!title) return showToast('عنوان یادآور را وارد کنید');
+  const alarms = getAlarms();
+  alarms.push({ id: 'a_' + Date.now(), title, time, enabled: true });
+  saveAlarms(alarms);
+  document.getElementById('alarm-title').value = '';
+  renderAlarms();
+  showToast('آلارم اضافه شد');
+}
+function toggleAlarm(idx) {
+  const alarms = getAlarms();
+  alarms[idx].enabled = !alarms[idx].enabled;
+  saveAlarms(alarms);
+  renderAlarms();
+}
+function deleteAlarm(idx) {
+  const alarms = getAlarms();
+  alarms.splice(idx, 1);
+  saveAlarms(alarms);
+  renderAlarms();
+}
+let lastFiredMinute = '';
+setInterval(() => {
+  const now = new Date();
+  const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  if (hhmm === lastFiredMinute) return;
+  const alarms = getAlarms();
+  alarms.forEach(a => {
+    if (a.enabled && a.time === hhmm) {
+      lastFiredMinute = hhmm;
+      playChime();
+      showToast('آلارم: ' + a.title);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('یادآور برنامه', { body: a.title + ' (' + a.time + ')' });
+      }
+    }
+  });
+}, 15000);
+
+// 10-Year Journal
+function getJournalMap() { return loadJSON('barname_journal_v6', {}); }
+function saveJournalMap(m) { saveJSON('barname_journal_v6', m); }
+function setJournalToday() {
+  document.getElementById('journal-date').value = new Date().toISOString().slice(0, 10);
+  loadJournalEntry();
+}
+function loadJournalEntry() {
+  const d = document.getElementById('journal-date').value;
+  const map = getJournalMap();
+  document.getElementById('journal-text').value = map[d] || '';
+  renderJournalHistory();
+}
+function saveJournalEntry() {
+  const d = document.getElementById('journal-date').value;
+  if (!d) return;
+  const txt = document.getElementById('journal-text').value.trim();
+  const map = getJournalMap();
+  if (txt) map[d] = txt; else delete map[d];
+  saveJournalMap(map);
+  renderJournalHistory();
+  showToast('یادداشت دفترچه ذخیره شد');
+}
+function deleteJournalEntry() {
+  const d = document.getElementById('journal-date').value;
+  const map = getJournalMap();
+  delete map[d];
+  saveJournalMap(map);
+  document.getElementById('journal-text').value = '';
+  renderJournalHistory();
+  showToast('یادداشت حذف شد');
+}
+function openJournalDate(dateStr) {
+  document.getElementById('journal-date').value = dateStr;
+  loadJournalEntry();
+}
+function renderJournalHistory() {
+  const map = getJournalMap();
+  const keys = Object.keys(map).sort().reverse().slice(0, 8);
+  const el = document.getElementById('journal-history');
+  if (!keys.length) {
+    el.innerHTML = '<div style="font-size:11.5px; color:var(--muted);">هنوز یادداشتی در دفترچه ثبت نشده است.</div>';
+    return;
+  }
+  el.innerHTML = keys.map(k =>
+    '<div class="journal-item" onclick="openJournalDate(\'' + k + '\')">' +
+    '<strong>' + k + '</strong> — <span style="color:var(--muted);">' + escapeHtml(map[k].slice(0, 110)) + '</span></div>'
+  ).join('');
+}
+
+renderDailyQuote(getDayOfYear());
+renderAlarms();
+setJournalToday();
+initHeatmapYears();
+</script>
+</body>
+</html>

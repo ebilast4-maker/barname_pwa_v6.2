@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F294A"/>
+      <stop offset="100%" stop-color="#1E4E79"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#bgGrad)"/>
+  <rect x="40" y="40" width="432" height="432" rx="92" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="4"/>
+  <!-- Open book / planner frame -->
+  <path d="M124 150c0-18 14-32 32-32h200c18 0 32 14 32 32v212c0 18-14 32-32 32H156c-18 0-32-14-32-32V150z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <!-- Left accent spine -->
+  <rect x="124" y="118" width="28" height="276" rx="14" fill="url(#accentGrad)"/>
+  <!-- Planner lines -->
+  <rect x="184" y="176" width="160" height="18" rx="9" fill="#0F294A"/>
+  <rect x="184" y="224" width="132" height="16" rx="8" fill="#64748B" fill-opacity="0.65"/>
+  <rect x="184" y="270" width="104" height="16" rx="8" fill="#64748B" fill-opacity="0.45"/>
+  <!-- Check badge -->
+  <circle cx="352" cy="348" r="56" fill="url(#accentGrad)"/>
+  <circle cx="352" cy="348" r="56" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+  <path d="M324 349l19 20 39-41" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
